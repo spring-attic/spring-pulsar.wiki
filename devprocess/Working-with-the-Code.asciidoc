@@ -1,4 +1,7 @@
-See the https://github.com/spring-projects-experimental/spring-pulsar/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING` file] in the repository for information on how to contribute issues and code changes to the project.
+
+:github: https://github.com/spring-projects-experimental/spring-pulsar
+
+See the link:${github}/blob/main/CONTRIBUTING.adoc[CONTRIBUTING] guide for information on how to contribute issues and code changes to the project.
 
 == Building from Source
 
@@ -17,6 +20,99 @@ The project can be built from the root directory using the standard Gradle comma
 === Tests Requiring Docker
 
 Some integration tests that run as part of the Spring Pulsar build rely on a Docker daemon to test against live services using https://www.testcontainers.org/[Testcontainers]. These tests will fail if a local Docker daemon is not available.
+
+== Troubleshooting
+
+=== Formatting violations
+
+After changing some code you may encounter formatting violations during a build. These errors generally look like the following exmample:
+[source,shell]
+----
+$ ./gradlew build -x test
+> Task :spring-pulsar:checkFormatMain FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':spring-pulsar:checkFormatMain'.
+> Formatting violations found in the following files:
+* src/main/java/org/springframework/pulsar/core/PulsarTemplate.java
+
+  Run `format` to fix.
+----
+As the error message suggests, you can run the following command to automatically fix most of these violations:
+
+[source,shell]
+----
+./gradlew format
+----
+If there are still violations after running `format` then you must manually fix the reported issue(s).
+
+More information on formatting can be found in the link:${github}/blob/main/CONTRIBUTING.adoc#code-conventions-and-housekeeping[CONTRIBUTING] guide.
+
+=== Classpath Conflict
+
+After adding new dependencies you may encounter prohibited dependency violations during a build.
+These errors generally look like the following example:
+[source,shell]
+----
+$ ./gradlew build -x test
+> Task :spring-pulsar-docs:checkCompileClasspathForProhibitedDependencies FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':spring-pulsar-docs:checkCompileClasspathForProhibitedDependencies'.
+> Found prohibited dependencies:
+javax.activation:javax.activation-api
+----
+The build ensures that the classpaths do not contain any "prohibited" dependencies. In the above example, it flagged `javax.activation:javax.activation-api` as the culprit.
+
+==== Understand the violation
+You can use the Gradle https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html#example_using_the_dependency_insight_report_for_a_given_dependency[dependency insight report] to identify the origin of the violator. For example:
+[source,shell]
+----
+$ ./gradlew spring-pulsar:dependencyInsight --dependency javax.activation:javax.activation-api
+
+> Task :spring-pulsar:dependencyInsight
+javax.activation:javax.activation-api:1.2.0
+   variant "compile" [
+      org.gradle.status              = release (not requested)
+      org.gradle.usage               = java-api
+      org.gradle.libraryelements     = jar (compatible with: classes)
+      org.gradle.category            = library
+
+      Requested attributes not found in the selected variant:
+         org.gradle.dependency.bundling = external
+         org.gradle.jvm.environment     = standard-jvm
+         org.gradle.jvm.version         = 17
+   ]
+
+javax.activation:javax.activation-api:1.2.0
+\--- javax.xml.bind:jaxb-api:2.3.1
+     +--- compileClasspath
+     \--- org.apache.pulsar:pulsar-client-admin:2.10.1
+          +--- compileClasspath (requested org.apache.pulsar:pulsar-client-admin)
+          \--- project :spring-pulsar-dependencies
+               \--- compileClasspath
+
+(*) - dependencies omitted (listed previously)
+----
+In this case, we can see that the `javax.xml.bind:jaxb-api:2.3.1` is transitively bringing in the dependency.
+Most likely this is the recently added dependency that is causing the violation.
+
+==== Fix the violation
+The typical solution is to exclude the transitive violator such as:
+[source, groovy]
+----
+api ('javax.xml.bind:jaxb-api:2.3.1') {
+    exclude group: 'javax.activation', module: 'javax.activation-api'
+}
+----
+
+==== Override the violation
+If the dependency in question should actually be allowed, then link:${github}/blob/01017cb020974fce0d34275a751fddb8417e411d/buildSrc/src/main/java/org/springframework/pulsar/gradle/classpath/LenientCheckClasspathForProhibitedDependencies.java#L35[LenientCheckClasspathForProhibitedDependencies] can be modified accordingly.
+
 
 == Updating the Reference Documentation
 
