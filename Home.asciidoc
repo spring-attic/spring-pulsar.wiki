@@ -1,3 +1,3 @@
 Spring Pulsar provides a basic Spring-friendly API for developing https://pulsar.apache.org/[Apache Pulsar] applications.
 
-See the https://docs.spring.io/spring-pulsar/docs/current-SNAPSHOT/reference/html/)[reference guide] for details.
+See the https://docs.spring.io/spring-pulsar/docs/current-SNAPSHOT/reference/html[reference guide] for details.
