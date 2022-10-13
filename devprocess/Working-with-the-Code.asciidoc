@@ -8,10 +8,7 @@ See the link:${github}/blob/main/CONTRIBUTING.adoc[CONTRIBUTING] guide for infor
 Spring Pulsar source can be built from the command line using https://gradle.org[Gradle].
 We include https://docs.gradle.org/current/userguide/gradle_wrapper.html[Gradle's wrapper scripts] (`./gradlew` or `gradlew.bat`) that you can run rather than needing to install Gradle locally.
 
-The source on the main branch should be built with JDK 17 or later.
-
-The project can be built from the root directory using the standard Gradle command:
-
+The project requires Java 17 and can be built from the root directory using the standard Gradle command:
 [source,shell]
 ----
 ./gradlew build
@@ -19,7 +16,74 @@ The project can be built from the root directory using the standard Gradle comma
 
 === Tests Requiring Docker
 
-Some integration tests that run as part of the Spring Pulsar build rely on a Docker daemon to test against live services using https://www.testcontainers.org/[Testcontainers]. These tests will fail if a local Docker daemon is not available.
+Some integration tests that run as part of the Spring Pulsar build rely on a Docker daemon to test against live services using https://www.testcontainers.org/[Testcontainers].
+These tests will be skipped if a local Docker daemon is not available.
+
+== Using an IDE
+
+=== Importing into IntelliJ IDEA
+If you have performed a checkout of this repository already, use "`File`" -> "`Open`" and then select the root `build.gradle` file to import the code.
+
+[NOTE]
+====
+If you encounter an error around `invalid source release: 17` make sure that Gradle is using Java 17.
+
+* Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Build, Execution, Deployment`"
+* Select "`Build Tools`" -> "`Gradle`"
+* Set "Gradle JVM" to point to valid Java 17 location
+====
+
+
+==== Install the Spring Formatter plugin
+The formatter plugin will allow you to format your code from within IDEA.
+
+* Download the latest https://search.maven.org/search?q=g:io.spring.javaformat%20AND%20a:spring-javaformat-intellij-idea-plugin[IntelliJ IDEA plugin].
+* Select "`IntelliJ IDEA`" -> "`Preferences`".
+* Select "`Plugins`".
+* Select the wheel and "`Install Plugin from Disk...`".
+* Select the jar file you've downloaded.
+
+==== Import additional code style
+The formatter does not cover all rules (such as order of imports) and an additional file needs to be added.
+
+* Select "`IntelliJ IDEA`" -> "`Preferences`".
+* Select "`Editor`" -> "`Code Style`".
+* Select the wheel and "`Import Scheme`" -> "`IntelliJ IDEA code style XML`".
+* Select `idea/codeStyleConfig.xml` from this repository.
+
+==== Install the Checkstyle IDEA plugin
+While not strictly required, the CheckStyle-IDEA plugin hooks in the formatter rules and your local checkstyles
+so that any checkstyle related operations in IDEA use the rules you expect.
+
+* Install the plugin from https://plugins.jetbrains.com/plugin/1065-checkstyle-idea[CheckStyle-IDEA plugin].
+* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-checkstyle/0.0.35/jar[spring-javaformat-checkstyle-0.0.35.jar]
+* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-config/0.0.35/jar[spring-javaformat-config-0.0.35.jar]
+* Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
+* Specify the appropriate Checkstyle version (currently `8.45.1`)
+* Add the downloaded `spring-javaformat-checkstyle-0.0.35.jar` and `spring-javaformat-config-0.0.35.jar` to the "`Third-Party Checks`"
+* Select "`+`" on "`Configuration File`" to add configuration file
+** Use Description: "Spring Pulsar checkstyle"
+** Select "Use a local checkstyle file" and navigate to "src/checkstyle/checkstyle.xml"
+** Enter "config_loc" of "src/checkstyle" if prompted
+** Select "Next"
+
+=== Importing into Eclipse
+**TODO**
+
+=== Importing into Other IDEs
+Gradle is well supported by most Java IDEs. Refer to your vendor documentation.
+
+== Updating the Reference Documentation
+
+The reference documentation is stored in this repository, see `spring-pulsar-docs/src/docs/asciidoc`.
+We use https://asciidoctor.org/docs/asciidoc-writers-guide/[Asciidoc] and you can build the documentation locally using this command:
+
+[source,shell]
+----
+./gradlew spring-pulsar-docs:asciidocs
+----
+
+NOTE: The generated HTML documentation is available from `spring-pulsar-docs/build/docs/asciidocMultipage/`.
 
 == Troubleshooting
 
@@ -112,64 +176,6 @@ api ('javax.xml.bind:jaxb-api:2.3.1') {
 
 ==== Override the violation
 If the dependency in question should actually be allowed, then link:${github}/blob/01017cb020974fce0d34275a751fddb8417e411d/buildSrc/src/main/java/org/springframework/pulsar/gradle/classpath/LenientCheckClasspathForProhibitedDependencies.java#L35[LenientCheckClasspathForProhibitedDependencies] can be modified accordingly.
-
-
-== Updating the Reference Documentation
-
-The reference documentation is stored in this repository, see `spring-pulsar-docs/src/docs/asciidoc`.
-We use https://asciidoctor.org/docs/asciidoc-writers-guide/[Asciidoc] and you can build the documentation locally using this command:
-
-[source,shell]
-----
-./gradlew spring-pulsar-docs:asciidocs
-----
-
-NOTE: The generated HTML documentation is available from `spring-pulsar-docs/build/docs/asciidocMultipage/`.
-
-
-== Using an IDE
-
-=== Importing into IntelliJ IDEA
-If you have performed a checkout of this repository already, use "`File`" -> "`Open`" and then select the root `build.gradle` file to import the code.
-
-==== Install the Spring Formatter plugin
-If you haven't done so, install the formatter plugin so that proper formatting rules are applied automatically when you reformat code in the IDE.
-
-* Download the latest https://search.maven.org/search?q=g:io.spring.javaformat%20AND%20a:spring-javaformat-intellij-idea-plugin[IntelliJ IDEA plugin].
-* Select "`IntelliJ IDEA`" -> "`Preferences`".
-* Select "`Plugins`".
-* Select the wheel and "`Install Plugin from Disk...`".
-* Select the jar file you've downloaded.
-
-==== Import additional code style
-The formatter does not cover all rules (such as order of imports) and an additional file needs to be added.
-
-* Select "`IntelliJ IDEA`" -> "`Preferences`".
-* Select "`Editor`" -> "`Code Style`".
-* Select the wheel and "`Import Scheme`" -> "`IntelliJ IDEA code style XML`".
-* Select `idea/codeStyleConfig.xml` from this repository.
-
-==== Install the Checkstyle IDEA plugin
-If you haven't done so, install the CheckStyle-IDEA plugin.
-
-* Install the plugin from https://plugins.jetbrains.com/plugin/1065-checkstyle-idea[CheckStyle-IDEA plugin].
-* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-checkstyle/0.0.35/jar[spring-javaformat-checkstyle-0.0.35.jar]
-* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-config/0.0.35/jar[spring-javaformat-config-0.0.35.jar]
-* Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
-* Specify the appropriate Checkstyle version (currently `8.45.1`)
-* Add the downloaded `spring-javaformat-checkstyle-0.0.35.jar` and `spring-javaformat-config-0.0.35.jar` to the "`Third-Party Checks`"
-* Select "`+`" on "`Configuration File`" to add configuration file
-** Use Description: Spring Pulsar checkstyle
-** Select "Use a local checkstyle file" and navigate to "src/checkstyle/checkstyle.xml"
-** Enter "config_loc" of "src/checkstyle" if prompted
-** Select "Next"
-
-=== Importing into Eclipse
-**TODO**
-
-=== Importing into Other IDEs
-Gradle is well supported by most Java IDEs. Refer to your vendor documentation.
-
 
 
 == Cloning the git repository on Windows
