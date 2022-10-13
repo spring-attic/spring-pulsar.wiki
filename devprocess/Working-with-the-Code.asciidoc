@@ -149,6 +149,21 @@ The formatter does not cover all rules (such as order of imports) and an additio
 * Select the wheel and "`Import Scheme`" -> "`IntelliJ IDEA code style XML`".
 * Select `idea/codeStyleConfig.xml` from this repository.
 
+==== Install the Checkstyle IDEA plugin
+If you haven't done so, install the CheckStyle-IDEA plugin.
+
+* Install the plugin from https://plugins.jetbrains.com/plugin/1065-checkstyle-idea[CheckStyle-IDEA plugin].
+* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-checkstyle/0.0.35/jar[spring-javaformat-checkstyle-0.0.35.jar]
+* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-config/0.0.35/jar[spring-javaformat-config-0.0.35.jar]
+* Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
+* Specify the appropriate Checkstyle version (currently `8.45.1`)
+* Add the downloaded `spring-javaformat-checkstyle-0.0.35.jar` and `spring-javaformat-config-0.0.35.jar` to the "`Third-Party Checks`"
+* Select "`+`" on "`Configuration File`" to add configuration file
+** Use Description: Spring Pulsar checkstyle
+** Select "Use a local checkstyle file" and navigate to "src/checkstyle/checkstyle.xml"
+** Enter "config_loc" of "src/checkstyle" if prompted
+** Select "Next"
+
 === Importing into Eclipse
 **TODO**
 
