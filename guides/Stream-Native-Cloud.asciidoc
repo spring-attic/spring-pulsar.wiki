@@ -1,0 +1,53 @@
+
+== Stream Native Cloud
+Follow these steps to use a Pulsar service hosted in the StreamNative Cloud.
+
+=== Pre-requisites
+Follow the https://docs.streamnative.io/cloud/stable/quickstart/quickstart-manager[Stream Native Quickstart] to create a cloud instance.
+
+=== Steps
+
+==== Obtain the required configuration property values
+
+'''
+Navigate to https://console.streamnative.cloud/clusters["Pulsar Clusters"] in the Stream Native UI.
+
+* `<service-url>` - copy `"Broker Service URL (TLS)"` (eg. `pulsar+ssl://foo.streamnative.g.snio.cloud:6651`)
+* `<admin service-url>` - copy `"HTTP Service URL (TLS)"`  (eg. `https://foo.streamnative.g.snio.cloud`)
+
+'''
+Navigate to https://console.streamnative.cloud/service-accounts["Service Accounts"] in the Stream Native UI and find the row of the account you will use to connect to the cluster with.
+Click the `"Key File"` icon to download the private-key file.
+
+* `<private-key>` - fully qualified path to the downloaded file prefixed w/ `"file://"` (eg. `file:///Users/foo/Downloads/o-q1234-abc-user1.json`)
+
+'''
+Navigate to https://console.streamnative.cloud/clients["Clients"] in the Stream Native UI and then select the `"Clients"` tab in the navbar.
+
+* `<issuer-url>` - get from the code snippet for `"Java Client By Oauth2"` (eg. `https://auth.streamnative.cloud/`)
+* `<audience>` - the code snippet for `"Java Client By Oauth2"` (eg. `urn:sn:pulsar:foo-org:foo-instance`)
+
+==== Use the required configuration property values
+
+Add the following to your application.yml (or other property source):
+
+[source,yaml]
+----
+spring:
+  pulsar:
+    client:
+      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
+      authentication:
+        issuer-url: <issuer-url>
+        private-key: <private-key>
+        audience: <audience>
+      service-url: <service-url>
+
+    administration:
+      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
+      authentication:
+        issuer-url: <issuer-url>
+        private-key: <private-key>
+        audience: <audience>
+      service-url: <admin service-url>
+----
