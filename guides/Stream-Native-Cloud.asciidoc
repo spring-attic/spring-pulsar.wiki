@@ -1,5 +1,4 @@
 
-== Stream Native Cloud
 Follow these steps to use a Pulsar service hosted in the StreamNative Cloud.
 
 === Pre-requisites
