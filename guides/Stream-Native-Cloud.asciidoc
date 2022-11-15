@@ -41,7 +41,6 @@ spring:
         private-key: <private-key>
         audience: <audience>
       service-url: <service-url>
-
     administration:
       auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
       authentication:
@@ -50,3 +49,8 @@ spring:
         audience: <audience>
       service-url: <admin service-url>
 ----
+
+==== Run your application
+Launch your application and you should be on your way to Happy Streaming!
+
+TIP: If you encounter errors on application startup with status `401` it is likely the account you are connecting with does not have access to the tenant/namespace your topic is in. Try fully-qualifying your topic names such as `persistent://my-tenant/my-namespace/my-topic` and be sure your account has access to the topic(s).
