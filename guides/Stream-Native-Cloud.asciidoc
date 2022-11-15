@@ -41,6 +41,7 @@ spring:
         private-key: <private-key>
         audience: <audience>
       service-url: <service-url>
+
     administration:
       auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
       authentication:

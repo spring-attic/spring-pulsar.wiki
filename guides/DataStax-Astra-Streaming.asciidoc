@@ -1,5 +1,4 @@
 
-== DataStax Astra
 Follow these steps to use a Pulsar service from DataStax Astra Streaming service.
 
 === Pre-requisites
