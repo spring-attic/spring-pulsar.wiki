@@ -20,11 +20,6 @@ Click the `"Generate New Token"` button to generate an authentication token.
 
 * `<token>` - click the "Copy" icon to copy the token.
 
-'''
-Navigate to https://console.streamnative.cloud/clients["Clients"] in the Stream Native UI and then select the `"Clients"` tab in the navbar.
-
-* `<issuer-url>` - get from the code snippet for `"Java Client By Oauth2"` (eg. `https://auth.streamnative.cloud/`)
-* `<audience>` - the code snippet for `"Java Client By Oauth2"` (eg. `urn:sn:pulsar:foo-org:foo-instance`)
 
 ==== Use the required configuration property values
 
