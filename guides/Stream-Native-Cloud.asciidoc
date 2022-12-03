@@ -18,7 +18,7 @@ Navigate to https://console.streamnative.cloud/clusters["Pulsar Clusters"] in th
 Navigate to https://console.streamnative.cloud/service-accounts["Service Accounts"] in the Stream Native UI and find the row of the account you will use to connect to the cluster with.
 Click the `"Generate New Token"` button to generate an authentication token. 
 
-* `<token>` - click the "Copy" icon to copy the token.
+* `<token>` - click the "Copy" icon next to the "Expires In 7 Days" label to copy the token.
 
 
 ==== Use the required configuration property values
