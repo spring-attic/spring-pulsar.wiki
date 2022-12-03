@@ -36,7 +36,6 @@ spring:
       authentication:
         token: <token>
       service-url: <service-url>
-
     administration:
       auth-plugin-class-name: org.apache.pulsar.client.impl.auth.AuthenticationToken
       authentication:
