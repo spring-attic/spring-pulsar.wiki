@@ -16,9 +16,9 @@ Navigate to https://console.streamnative.cloud/clusters["Pulsar Clusters"] in th
 
 '''
 Navigate to https://console.streamnative.cloud/service-accounts["Service Accounts"] in the Stream Native UI and find the row of the account you will use to connect to the cluster with.
-Click the `"Key File"` icon to download the private-key file.
+Click the `"Generate New Token"` button to generate an authentication token. 
 
-* `<private-key>` - fully qualified path to the downloaded file prefixed w/ `"file://"` (eg. `file:///Users/foo/Downloads/o-q1234-abc-user1.json`)
+* `<token>` - click the "Copy" icon to copy the token.
 
 '''
 Navigate to https://console.streamnative.cloud/clients["Clients"] in the Stream Native UI and then select the `"Clients"` tab in the navbar.
@@ -35,19 +35,14 @@ Add the following to your application.yml (or other property source):
 spring:
   pulsar:
     client:
-      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
+      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.AuthenticationToken
       authentication:
-        issuer-url: <issuer-url>
-        private-key: <private-key>
-        audience: <audience>
+        token: <token>
       service-url: <service-url>
-
     administration:
-      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.oauth2.AuthenticationOAuth2
+      auth-plugin-class-name: org.apache.pulsar.client.impl.auth.AuthenticationToken
       authentication:
-        issuer-url: <issuer-url>
-        private-key: <private-key>
-        audience: <audience>
+        token: <token>
       service-url: <admin service-url>
 ----
 
