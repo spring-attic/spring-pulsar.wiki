@@ -11,3 +11,5 @@ link:Working-with-the-Code[**Working with the Code**]
 link:DataStax-Astra-Streaming[**Connecting to DataStax Astra Streaming**]
 
 link:Stream-Native-Cloud[**Connecting to StreamNative Cloud**]
+
+link:Troubleshooting[**Troubleshooting**]
