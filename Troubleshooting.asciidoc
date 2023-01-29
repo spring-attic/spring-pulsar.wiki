@@ -3,8 +3,16 @@ Here are some known scenarios to watch out for and solutions on how to deal with
 == Pulsar exceptions in startup logs
 
 If your app has logging set to debug level for `org.apache.pulsar` then you may see several exceptions at startup.footnote:[Inspired by https://stackoverflow.com/questions/75271622/spring-pulsar-listener-does-not-receive-messages]
- 
 While the logged exceptions may give you a sense of impending 💣 doom, they are actually expected under certain common circumstances.
+The recommendation is to set the log level higher, for example in `application.yml` with:
+
+[source,yaml]
+----
+logging.level:
+  org.apache.pulsar: error
+----
+
+The exceptions are described as follows.
 
 === Link/load errors for `netty-tcnative`
 If you see the following exceptions in your startup log:
