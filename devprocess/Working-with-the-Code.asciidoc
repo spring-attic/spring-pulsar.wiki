@@ -56,8 +56,8 @@ While not strictly required, the CheckStyle-IDEA plugin hooks in the formatter r
 so that any checkstyle related operations in IDEA use the rules you expect.
 
 * Install the plugin from https://plugins.jetbrains.com/plugin/1065-checkstyle-idea[CheckStyle-IDEA plugin].
-* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-checkstyle/0.0.35/jar[spring-javaformat-checkstyle-0.0.35.jar]
-* Download https://search.maven.org/artifact/io.spring.javaformat/spring-javaformat-config/0.0.35/jar[spring-javaformat-config-0.0.35.jar]
+* Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-checkstyle/[spring-javaformat-checkstyle jar]
+* Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-config/[spring-javaformat-config jar]
 * Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
 * Specify the appropriate Checkstyle version (currently `8.45.1`)
 * Add the downloaded `spring-javaformat-checkstyle-0.0.35.jar` and `spring-javaformat-config-0.0.35.jar` to the "`Third-Party Checks`"
