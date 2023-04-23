@@ -65,7 +65,7 @@ so that any checkstyle related operations in IDEA use the rules you expect.
 * Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-checkstyle/[spring-javaformat-checkstyle jar]
 * Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-config/[spring-javaformat-config jar]
 * Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
-* Specify the appropriate Checkstyle version (currently `8.45.1`)
+* Specify the appropriate Checkstyle version (currently `9.3`)
 * Add the downloaded `spring-javaformat-checkstyle-0.0.35.jar` and `spring-javaformat-config-0.0.35.jar` to the "`Third-Party Checks`"
 * Select "`+`" on "`Configuration File`" to add configuration file
 ** Use Description: "Spring Pulsar checkstyle"
