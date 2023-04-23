@@ -37,7 +37,7 @@ If you encounter an error around `invalid source release: 17` make sure that Gra
 ==== Install the Spring Formatter plugin
 The formatter plugin will allow you to format your code from within IDEA.
 
-* Download the latest https://search.maven.org/search?q=g%253Aio.spring.javaformat%2520%2520a%253Aspring-javaformat-intellij-idea-plugin&smo=true[IntelliJ IDEA plugin].
+* Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-intellij-idea-plugin/[IntelliJ IDEA plugin jar].
 * Select "`IntelliJ IDEA`" -> "`Preferences`".
 * Select "`Plugins`".
 * Select the wheel and "`Install Plugin from Disk...`".
