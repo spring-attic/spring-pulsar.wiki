@@ -43,7 +43,7 @@ The formatter plugin will allow you to format your code from within IDEA.
 * Select the wheel and "`Install Plugin from Disk...`".
 * Select the jar file you've downloaded.
 
-==== Import additional code style
+===== Import additional code style
 The formatter does not cover all rules (such as order of imports) and an additional file needs to be added.
 
 * Select "`IntelliJ IDEA`" -> "`Preferences`".
@@ -61,7 +61,7 @@ so that any checkstyle related operations in IDEA use the rules you expect.
 * Select the wheel and "`Install Plugin from Disk...`".
 * Select the zip file you've downloaded.
 
-==== Import additional check style
+===== Import additional check style
 * Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-checkstyle/[spring-javaformat-checkstyle jar]
 * Download the latest https://repo1.maven.org/maven2/io/spring/javaformat/spring-javaformat-config/[spring-javaformat-config jar]
 * Select "`IntelliJ IDEA`" -> "`Preferences`" -> "`Tools`" -> "`Checkstyle`".
