@@ -81,15 +81,15 @@ Gradle is well supported by most Java IDEs. Refer to your vendor documentation.
 
 == Updating the Reference Documentation
 
-The reference documentation is stored in this repository, see `spring-pulsar-docs/src/docs/asciidoc`.
+The reference documentation is stored in this repository, see `spring-pulsar-docs/src/main/antora/modules/ROOT/pages`.
 We use https://asciidoctor.org/docs/asciidoc-writers-guide/[Asciidoc] and you can build the documentation locally using this command:
 
 [source,shell]
 ----
-./gradlew spring-pulsar-docs:asciidocs
+./gradlew spring-pulsar-docs:build
 ----
 
-NOTE: The generated HTML documentation is available from `spring-pulsar-docs/build/docs/asciidocMultipage/`.
+NOTE: The generated HTML documentation is available from `spring-pulsar-docs/build/site/index.html`.
 
 == Troubleshooting
 
